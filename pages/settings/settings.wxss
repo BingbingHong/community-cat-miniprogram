@@ -1,0 +1,44 @@
+/* pages/settings/settings.wxss */
+
+.settings-list {
+  margin-top: 20rpx;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.setting-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+  width: 60rpx;
+  text-align: center;
+}
+
+.setting-content {
+  flex: 1;
+}
+
+.setting-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.setting-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.setting-arrow {
+  font-size: 24rpx;
+  color: #CCCCCC;
+  margin-left: 20rpx;
+}

@@ -1,0 +1,95 @@
+<!--pages/comment/comment.wxml-->
+<view class="container">
+  <!-- 动态内容 -->
+  <view class="post-card" wx:if="{{post}}">
+    <view class="post-header">
+      <image class="user-avatar" src="{{post.avatar}}" mode="aspectFill" />
+      <view class="post-meta">
+        <view class="user-name">{{post.user}}</view>
+        <view class="post-time">{{post.time}}</view>
+      </view>
+    </view>
+    <view class="post-content">{{post.content}}</view>
+    <view class="post-location" wx:if="{{post.location}}">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{post.location}}</text>
+    </view>
+    <view class="post-images" wx:if="{{post.images && post.images.length > 0}}">
+      <image 
+        class="post-image" 
+        src="{{image}}" 
+        mode="aspectFill"
+        wx:for="{{post.images}}" 
+        wx:for-item="image"
+        wx:key="*this"
+      />
+    </view>
+    <view class="post-actions">
+      <view class="action-item {{post.isLiked ? 'liked' : ''}}">
+        <text class="action-icon">{{post.isLiked ? '❤️' : '🤍'}}</text>
+        <text class="action-text">{{post.likes}}</text>
+      </view>
+      <view class="action-item active">
+        <text class="action-icon">💬</text>
+        <text class="action-text">{{post.comments}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论列表 -->
+  <view class="comments-section">
+    <view class="section-title">评论 ({{comments.length}})</view>
+    
+    <!-- 有评论时显示评论列表 -->
+    <view class="comments-list" wx:if="{{comments.length > 0}}">
+      <view 
+        class="comment-item" 
+        wx:for="{{comments}}" 
+        wx:key="id"
+      >
+        <view class="comment-header">
+          <image class="comment-avatar" src="{{item.authorAvatar}}" mode="aspectFill" />
+          <view class="comment-info">
+            <view class="comment-author">{{item.authorName}}</view>
+            <view class="comment-time">{{item.time}}</view>
+          </view>
+          <view 
+            class="delete-comment-btn" 
+            wx:if="{{item.canDelete}}"
+            data-comment-id="{{item.id}}"
+            bindtap="onDeleteComment"
+          >
+            🗑️
+          </view>
+        </view>
+        <view class="comment-content">{{item.content}}</view>
+      </view>
+    </view>
+    
+    <!-- 没有评论时显示空状态 -->
+    <view class="empty-comments" wx:if="{{comments.length === 0}}">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">还没有评论，来抢沙发吧！</text>
+    </view>
+  </view>
+
+  <!-- 评论输入框 -->
+  <view class="comment-input-section">
+    <view class="input-container">
+      <input 
+        class="comment-input" 
+        placeholder="写下你的评论..." 
+        value="{{newComment}}"
+        bindinput="onCommentInput"
+        confirm-type="send"
+        bindconfirm="onPublishComment"
+      />
+      <view 
+        class="send-btn {{canSend ? 'active' : ''}}" 
+        bindtap="onPublishComment"
+      >
+        发送
+      </view>
+    </view>
+  </view>
+</view>

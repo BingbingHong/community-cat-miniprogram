@@ -1,0 +1,89 @@
+/* pages/discover-cat/discover-cat.wxss */
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.image-upload {
+  margin-top: 20rpx;
+}
+
+.upload-area {
+  width: 100%;
+  height: 300rpx;
+  border: 2rpx dashed #CCCCCC;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #FAFAFA;
+}
+
+.upload-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.image-preview {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.image-preview image {
+  width: 100%;
+  height: 100%;
+}
+
+.input {
+  background: #F8F8F8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  margin-top: 20rpx;
+}
+
+.input:focus {
+  border-color: #FF8A65;
+  background: #FFFFFF;
+}
+
+.textarea {
+  background: #F8F8F8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  margin-top: 20rpx;
+  min-height: 120rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.textarea:focus {
+  border-color: #FF8A65;
+  background: #FFFFFF;
+}
+
+.create-btn {
+  background: #FF8A65;
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  margin: 40rpx 0;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 12rpx rgba(255, 138, 101, 0.3);
+}

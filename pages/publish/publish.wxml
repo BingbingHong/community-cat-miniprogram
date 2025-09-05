@@ -1,0 +1,80 @@
+<!--pages/publish/publish.wxml-->
+<view class="container">
+  <!-- 关联猫咪 -->
+  <view class="card">
+    <view class="section-title">🐱 关联猫咪：{{catName}}</view>
+  </view>
+
+  <!-- 添加照片 -->
+  <view class="card">
+    <view class="section-title">📷 添加照片</view>
+    <view class="images-container">
+      <view 
+        class="image-item" 
+        wx:for="{{images}}" 
+        wx:key="*this"
+      >
+        <image src="{{item}}" mode="aspectFill" />
+      </view>
+      <view class="add-image" bindtap="onChooseImage" wx:if="{{images.length < 9}}">
+        <text class="add-icon">+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享内容 -->
+  <view class="card">
+    <view class="section-title">💬 分享你的故事...</view>
+    <textarea 
+      class="content-input" 
+      placeholder="分享你和猫咪的故事..." 
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="200"
+    />
+  </view>
+
+  <!-- 分享类型 -->
+  <view class="card">
+    <view class="section-title">🏷️ 分享类型</view>
+    <view class="type-options">
+      <view 
+        class="type-option {{type === 'daily' ? 'active' : ''}}"
+        data-type="daily"
+        bindtap="onTypeChange"
+      >
+        日常
+      </view>
+      <view 
+        class="type-option {{type === 'feed' ? 'active' : ''}}"
+        data-type="feed"
+        bindtap="onTypeChange"
+      >
+        喂食
+      </view>
+      <view 
+        class="type-option {{type === 'fun' ? 'active' : ''}}"
+        data-type="fun"
+        bindtap="onTypeChange"
+      >
+        趣事
+      </view>
+    </view>
+  </view>
+
+  <!-- 位置信息 -->
+  <view class="card">
+    <view class="section-title">📍 位置信息 (可选)</view>
+    <input 
+      class="location-input" 
+      placeholder="在哪里遇到这只猫咪？" 
+      value="{{location}}"
+      bindinput="onLocationInput"
+    />
+  </view>
+
+  <!-- 发布按钮 -->
+  <view class="publish-btn" bindtap="onPublish">
+    <text>🚀 发布</text>
+  </view>
+</view>

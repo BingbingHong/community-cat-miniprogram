@@ -1,0 +1,68 @@
+<!--pages/discover-cat/discover-cat.wxml-->
+<view class="container">
+  <!-- 猫咪照片 -->
+  <view class="card">
+    <view class="section-title">📷 猫咪照片</view>
+    <view class="image-upload" bindtap="onChooseImage">
+      <view class="upload-area" wx:if="{{images.length === 0}}">
+        <text class="upload-icon">📷</text>
+        <text class="upload-text">点击拍照</text>
+      </view>
+      <view class="image-preview" wx:else>
+        <image src="{{images[0]}}" mode="aspectFill" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 猫咪姓名 -->
+  <view class="card">
+    <view class="section-title">🏷️ 猫咪姓名</view>
+    <input 
+      class="input" 
+      placeholder="给猫咪起个名字..." 
+      value="{{catName}}"
+      bindinput="onNameInput"
+    />
+  </view>
+
+  <!-- 猫咪长相特征 -->
+  <view class="card">
+    <view class="section-title">👀 长相特征</view>
+    <textarea 
+      class="textarea" 
+      placeholder="描述猫咪的外貌特征，如毛色、体型、特殊标记等..." 
+      value="{{catAppearance}}"
+      bindinput="onAppearanceInput"
+      maxlength="200"
+    />
+  </view>
+
+  <!-- 猫咪习惯 -->
+  <view class="card">
+    <view class="section-title">📝 猫咪习惯</view>
+    <textarea 
+      class="textarea" 
+      placeholder="描述猫咪的生活习惯..." 
+      value="{{catHabits}}"
+      bindinput="onHabitsInput"
+      maxlength="200"
+    />
+  </view>
+
+  <!-- 出现区域 -->
+  <view class="card">
+    <view class="section-title">📍 出现区域</view>
+    <textarea 
+      class="textarea" 
+      placeholder="描述猫咪经常出现的地方..." 
+      value="{{catArea}}"
+      bindinput="onAreaInput"
+      maxlength="200"
+    />
+  </view>
+
+  <!-- 创建按钮 -->
+  <view class="create-btn" bindtap="onCreateCat">
+    <text>✅ 创建猫咪档案</text>
+  </view>
+</view>

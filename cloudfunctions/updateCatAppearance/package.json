@@ -1,0 +1,9 @@
+{
+  "name": "updateCatAppearance",
+  "version": "1.0.0",
+  "description": "为现有猫咪添加样貌特征信息",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,172 @@
+/* pages/profile/profile.wxss */
+
+/* 通知按钮容器 */
+.notification-container {
+  position: fixed;
+  bottom: 120rpx;
+  right: 30rpx;
+  z-index: 1000;
+}
+
+.notification-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  position: relative;
+  background: linear-gradient(135deg, #FF8A65, #FF7043);
+  box-shadow: 0 8rpx 20rpx rgba(255, 138, 101, 0.4);
+}
+
+.notification-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 12rpx rgba(255, 138, 101, 0.6);
+}
+
+.notification-icon {
+  font-size: 40rpx;
+  color: white;
+}
+
+.badge {
+  position: absolute;
+  top: -5rpx;
+  right: -5rpx;
+  background: #FF4444;
+  color: #FFFFFF;
+  font-size: 18rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 10rpx;
+  min-width: 20rpx;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 30rpx;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  margin-right: 30rpx;
+  background: #F8F8F8;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.user-stats {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.5;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+/* 管理功能 */
+.admin-actions {
+  margin-top: 20rpx;
+}
+
+.admin-btn {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.admin-btn:last-child {
+  border-bottom: none;
+}
+
+.admin-icon {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+
+.admin-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.admin-arrow {
+  font-size: 24rpx;
+  color: #CCCCCC;
+}
+
+.posts-list {
+  margin-top: 20rpx;
+}
+
+.post-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.post-item:last-child {
+  border-bottom: none;
+}
+
+.post-main {
+  flex: 1;
+}
+
+.post-cat {
+  font-size: 24rpx;
+  color: #FF8A65;
+  margin-bottom: 10rpx;
+}
+
+.post-content {
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 10rpx;
+}
+
+.post-time {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.delete-btn {
+  padding: 10rpx;
+  margin-left: 20rpx;
+  border-radius: 8rpx;
+  background: #F8F8F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:active {
+  background: #E8E8E8;
+}
+
+.delete-icon {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+

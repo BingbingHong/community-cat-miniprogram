@@ -1,0 +1,110 @@
+<!--pages/cat-detail/cat-detail.wxml-->
+<!-- 自定义导航栏 -->
+<view class="custom-navbar" style="padding-top: {{statusBarHeight}}px;">
+  <view class="navbar-content">
+    <view class="navbar-left" catchtap="onBackTap">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="navbar-title">猫咪详情</view>
+    <view class="navbar-right"></view>
+  </view>
+</view>
+
+<view class="container" style="margin-top: calc({{statusBarHeight}}px + 88rpx + 20rpx);">
+  <!-- 猫咪基本信息 -->
+  <view class="cat-info card">
+    <view class="cat-avatar" style="border-radius: 12rpx !important;">
+      <image src="{{cat.avatar}}" mode="aspectFill" />
+    </view>
+    <view class="cat-basic">
+      <view class="cat-name">{{cat.name}}</view>
+      <view class="cat-meta">
+        <text>发现于 {{cat.discoverTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 猫咪长相特征 -->
+  <view class="card" wx:if="{{cat.appearance}}">
+    <view class="section-title">👀 长相特征</view>
+    <view class="section-content">{{cat.appearance}}</view>
+  </view>
+
+  <!-- 猫咪习惯 -->
+  <view class="card">
+    <view class="section-title">📝 猫咪习惯</view>
+    <view class="section-content">{{cat.description}}</view>
+  </view>
+
+  <!-- 出现区域 -->
+  <view class="card">
+    <view class="section-title">📍 出现区域</view>
+    <view class="section-content">{{cat.area}}</view>
+  </view>
+
+  <!-- 用户分享 -->
+  <view class="card">
+    <view class="section-title">📱 用户分享 ({{posts.length}}条)</view>
+    <view class="posts-list">
+      <view 
+        class="post-item" 
+        wx:for="{{posts}}" 
+        wx:key="id"
+      >
+        <view class="post-header">
+          <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill" />
+          <view class="post-meta">
+            <view class="user-name">{{item.user}}</view>
+            <view class="post-time">{{item.time}}</view>
+          </view>
+          <view 
+            class="delete-post-btn"
+            wx:if="{{item.canDelete}}"
+            data-id="{{item.id}}"
+            bindtap="onDeletePost"
+          >
+            🗑️
+          </view>
+        </view>
+        <view class="post-content">{{item.content}}</view>
+        <view class="post-location" wx:if="{{item.location}}">
+          <text class="location-icon">📍</text>
+          <text class="location-text">{{item.location}}</text>
+        </view>
+        <view class="post-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image 
+            class="post-image" 
+            src="{{image}}" 
+            mode="aspectFill"
+            wx:for="{{item.images}}" 
+            wx:for-item="image"
+            wx:key="*this"
+          />
+        </view>
+        <view class="post-actions">
+          <view 
+            class="action-item {{item.isLiked ? 'liked' : ''}}" 
+            data-id="{{item.id}}"
+            bindtap="onLikeTap"
+          >
+            <text class="action-icon">{{item.isLiked ? '❤️' : '🤍'}}</text>
+            <text class="action-text">{{item.likes}}</text>
+          </view>
+          <view 
+            class="action-item" 
+            data-id="{{item.id}}"
+            bindtap="onCommentTap"
+          >
+            <text class="action-icon">💬</text>
+            <text class="action-text">{{item.comments}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 浮动发布按钮 -->
+  <view class="fab" bindtap="onPublishTap">
+    <text>➕</text>
+  </view>
+</view>

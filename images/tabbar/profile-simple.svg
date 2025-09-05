@@ -1,0 +1,8 @@
+<svg width="81" height="81" viewBox="0 0 81 81" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 用户头像 - 简化版本 -->
+  <circle cx="40.5" cy="40.5" r="33" fill="#9F9F9F"/>
+  <!-- 用户头部 -->
+  <circle cx="40.5" cy="30" r="12" fill="#FFFFFF"/>
+  <!-- 用户身体 -->
+  <path d="M25 50C25 40 32 35 40.5 35C49 35 56 40 56 50V60H25V50Z" fill="#FFFFFF"/>
+</svg>

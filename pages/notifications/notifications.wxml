@@ -1,0 +1,31 @@
+<!--pages/notifications/notifications.wxml-->
+<view class="container">
+  <view class="notifications-list">
+    <view 
+      class="notification-item {{item.isRead ? '' : 'unread'}}" 
+      wx:for="{{notifications}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onNotificationTap"
+    >
+      <view class="notification-avatar">
+        <image src="{{item.avatar}}" mode="aspectFill" />
+      </view>
+      <view class="notification-content">
+        <view class="notification-header">
+          <text class="user-name">{{item.user}}</text>
+          <text class="notification-time">{{item.time}}</text>
+        </view>
+        <view class="notification-text">{{item.content}}</view>
+        <view class="post-preview">{{item.postContent}}</view>
+      </view>
+      <view class="unread-dot" wx:if="{{!item.isRead}}"></view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{notifications.length === 0}}">
+    <text class="empty-icon">🔔</text>
+    <text>暂无通知</text>
+  </view>
+</view>

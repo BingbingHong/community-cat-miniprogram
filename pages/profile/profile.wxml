@@ -1,0 +1,59 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 通知按钮 -->
+  <view class="notification-container">
+    <view class="notification-btn" bindtap="onNotifications">
+      <text class="notification-icon">🔔</text>
+      <view class="badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+    </view>
+  </view>
+
+  <!-- 用户信息 -->
+  <view class="user-info card">
+    <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill" />
+    <view class="user-details">
+      <view class="user-name">{{userInfo.nickname}}</view>
+      <view class="user-stats">
+        <text>已发布 {{stats.posts}} 条动态</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理功能 -->
+  <view class="card" wx:if="{{isAdmin}}">
+    <view class="section-title">⚙️ 管理功能</view>
+    <view class="admin-actions">
+      <view class="admin-btn" bindtap="onGoToAdmin">
+        <text class="admin-icon">🔍</text>
+        <text class="admin-text">猫咪审核管理</text>
+        <text class="admin-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的发布 -->
+  <view class="card">
+    <view class="section-title">📱 我的发布</view>
+    <view class="posts-list">
+      <view 
+        class="post-item" 
+        wx:for="{{myPosts}}" 
+        wx:key="id"
+      >
+        <view class="post-main">
+          <view class="post-cat">{{item.catName}}</view>
+          <view class="post-content">{{item.content}}</view>
+          <view class="post-time">{{item.time}}</view>
+        </view>
+        <view 
+          class="delete-btn" 
+          data-id="{{item.id}}"
+          bindtap="onDeletePost"
+        >
+          <text class="delete-icon">🗑️</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

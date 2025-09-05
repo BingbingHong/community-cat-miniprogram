@@ -1,0 +1,151 @@
+/* pages/index/index.wxss */
+
+.discover-btn-bottom {
+  background: #FF8A65;
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  margin: 40rpx 0 100rpx 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 138, 101, 0.3);
+  position: sticky;
+  bottom: 20rpx;
+}
+
+.discover-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.discover-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.update-appearance-btn {
+  background: #4CAF50;
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  margin: 20rpx 0 100rpx 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.3);
+  position: sticky;
+  bottom: 20rpx;
+}
+
+.update-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+.update-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.stats-text {
+  font-size: 28rpx;
+  color: #666666;
+  font-weight: bold;
+}
+
+.admin-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 20rpx;
+  background: #FF8A65;
+  border-radius: 20rpx;
+  color: white;
+  font-size: 22rpx;
+}
+
+.admin-btn:active {
+  background: #FF7043;
+  transform: scale(0.95);
+}
+
+.admin-icon {
+  font-size: 20rpx;
+}
+
+.admin-text {
+  font-size: 22rpx;
+}
+
+.cats-list {
+  margin-bottom: 20rpx;
+}
+
+.cat-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+}
+
+.cat-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx !important; /* 正方形，圆角较小 */
+  overflow: hidden;
+  margin-right: 20rpx;
+  background: #F8F8F8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cat-avatar image {
+  width: 100%;
+  height: 100%;
+}
+
+.cat-info {
+  flex: 1;
+}
+
+.cat-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.cat-description {
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.cat-area {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.cat-appearance {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.cat-update {
+  font-size: 22rpx;
+  color: #CCCCCC;
+}

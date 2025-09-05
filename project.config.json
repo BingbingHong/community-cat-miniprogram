@@ -21,5 +21,6 @@
     "include": []
   },
   "appid": "wx5cc5e7275e7179d7",
-  "editorSetting": {}
+  "editorSetting": {},
+  "cloudfunctionRoot": "cloudfunctions/"
 }
